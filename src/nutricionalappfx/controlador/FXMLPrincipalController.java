@@ -13,19 +13,22 @@ import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import nutricionalappfx.NutricionalAppFX;
+import nutricionalappfx.dominio.contrato.IComunicacion;
 import nutricionalappfx.dominio.pojo.Colaborador;
+import nutricionalappfx.utilidad.Utilidades;
 
 /**
  * FXML Controller class
  *
  * @author smash
  */
-public class FXMLPrincipalController implements Initializable {
+public class FXMLPrincipalController implements Initializable, IComunicacion {
 
     private Colaborador colaborador;
     @FXML
@@ -59,6 +62,7 @@ public class FXMLPrincipalController implements Initializable {
             FXMLLoader loader = new FXMLLoader(NutricionalAppFX.class.getResource("vista/FXMLAdministrarPacientes.fxml"));
             Parent vista = loader.load();
             FXMLAdministrarPacientesController controlador = loader.getController();
+            controlador.recibirInformacion(colaborador.getIdColaborador(), this);
             Scene escena = new Scene(vista);
             escenario.setScene(escena);
             escenario.setTitle("Administrador de pacientes");
@@ -67,6 +71,12 @@ public class FXMLPrincipalController implements Initializable {
         } catch (IOException ex){
             ex.printStackTrace();
         }
+    }
+
+    @Override
+    public void obtenerResultadoObservador(String valor) {
+        Utilidades.mostrarAlertaSimple("Valor obtenido",
+                "El valor obtenido de la búsqueda de la pantalla anterior es: " + valor, Alert.AlertType.INFORMATION);
     }
     
 }

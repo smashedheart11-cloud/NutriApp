@@ -99,7 +99,7 @@
                   <Insets />
                </opaqueInsets>
                <children>
-                  <Button contentDisplay="GRAPHIC_ONLY" mnemonicParsing="false" prefHeight="23.0" prefWidth="47.0" style="-fx-background-color: transparent; -fx-cursor: hand;" text="Button">
+                  <Button contentDisplay="GRAPHIC_ONLY" mnemonicParsing="false" onAction="#btnHandleRegresar" prefHeight="23.0" prefWidth="47.0" style="-fx-background-color: transparent; -fx-cursor: hand;" text="Button">
                      <graphic>
                         <ImageView fx:id="btnRegresar" fitHeight="41.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true">
                            <image>

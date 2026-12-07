@@ -26,22 +26,22 @@ public class PacienteDAO implements IPacienteRepository {
         List<Paciente> pacientes = new ArrayList<>();
         String consulta = "SELECT codigo, nombre, apellidoPaterno, apellidoMaterno, fechaNacimiento, pesoInicial FROM pacientes WHERE idNutriologo = ?";
         try (Connection conexion = ConexionBD.obtenerConexion();
-             PreparedStatement ps = conexion.prepareStatement(consulta)) {
+            PreparedStatement ps = conexion.prepareStatement(consulta)) {
             ps.setInt(1, idNutriologo);
-            
-            try (ResultSet resultado = ps.executeQuery()) {
-                while (resultado.next()) {
-                    Paciente paciente = new Paciente();
-                    paciente.setCodigo(resultado.getString("codigo"));
-                    paciente.setNombre(resultado.getString("nombre"));
-                    paciente.setApellidoPaterno(resultado.getString("apellidoPaterno"));
-                    paciente.setApellidoMaterno(resultado.getString("apellidoMaterno"));
-                    paciente.setFechaNacimiento(resultado.getString("fechaNacimiento"));
-                    paciente.setPesoInicial(resultado.getFloat("pesoInicial"));
-               
-                    pacientes.add(paciente);
-                }
+            ResultSet resultado = ps.executeQuery();
+            while (resultado.next()) {
+                Paciente paciente = new Paciente();
+                paciente.setCodigo(resultado.getString("codigo"));
+                paciente.setNombre(resultado.getString("nombre"));
+                paciente.setApellidoPaterno(resultado.getString("apellidoPaterno"));
+                paciente.setApellidoMaterno(
+                        (resultado.getString("apellidoMaterno") != null) ? resultado.getString("apellidoMaterno"): "");
+                paciente.setFechaNacimiento(resultado.getString("fechaNacimiento"));
+                paciente.setPesoInicial(resultado.getFloat("pesoInicial"));
+
+                pacientes.add(paciente);
             }
+            resultado.close();
             return pacientes;
         } catch (SQLException e) {
             throw new RuntimeException("Error de conexión: " + e.getMessage());
